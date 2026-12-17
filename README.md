@@ -48,42 +48,5 @@ A futuristic, responsive personal pocket money and expense tracker built with a 
 
 ---
 
-## Deploying to GitHub & Vercel
 
-This project is a static single-page HTML application at the repository root—**no `package.json`, build step, or `vercel.json` is required.**
-
-### 1. Upload to GitHub
-
-1. Create a new repository on [GitHub](https://github.com/new) (for example, `kaha-gya-paisa`). Do **not** initialize it with a README if uploading existing files.
-2. Upload all files from this folder (`index.html`, `README.md`, `.gitignore`, and the `supabase/` folder)—either via GitHub's **"Add file → Upload files"** UI (drag and drop everything except hidden `.git` if any) or using Git CLI:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Kaha Gya Paisa??"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/kaha-gya-paisa.git
-   git push -u origin main
-   ```
-
-### 2. Deploy on Vercel
-
-1. Go to [vercel.com](https://vercel.com) and sign in with your GitHub account.
-2. Click **Add New… → Project** and import your `kaha-gya-paisa` GitHub repository.
-3. Keep the default settings:
-   - **Framework Preset**: `Other`
-   - **Root Directory**: `./`
-   - **Build Command**: *(leave empty / default)*
-   - **Output Directory**: *(leave empty / default)*
-4. Click **Deploy**. Your live HTTPS URL (e.g., `https://kaha-gya-paisa.vercel.app`) will be ready in seconds.
-
----
-
-## Supabase Backend Maintenance
-
-The live Supabase backend (`cfdqhskqfslhtdcxconq`) is already provisioned and active. If you ever modify the database schema or Edge Function in the future using the Supabase CLI:
-
-```bash
-supabase link --project-ref cfdqhskqfslhtdcxconq
-supabase db push
-supabase functions deploy auth-username --no-verify-jwt
 ```
