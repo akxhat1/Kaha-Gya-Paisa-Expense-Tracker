@@ -1,0 +1,5 @@
+project_id = "cfdqhskqfslhtdcxconq"
+
+[functions.auth-username]
+# Public registration endpoint (validates username/password and creates confirmed user server-side)
+verify_jwt = false
