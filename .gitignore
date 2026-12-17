@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Supabase local state & temporary files
+supabase/.temp/
+supabase/.branches/
+
+# Vercel local directory
+.vercel
+
+# Dependencies & build artifacts (if added later)
+node_modules/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
