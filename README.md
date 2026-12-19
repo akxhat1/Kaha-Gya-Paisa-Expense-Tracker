@@ -9,6 +9,7 @@ A futuristic, responsive personal pocket money and expense tracker built with a 
 ## Features
 
 - **Username-Only 3D Authentication**: Register and sign in using only a unique username (`3–24` characters: `a-z`, `0-9`, `_`) and password—no email address or phone number required.
+- **6 Synced Themes (Dark & Light Modes)**: Live theme selector and preview gallery supporting **Obsidian Crimson**, **Midnight Blue**, **Emerald Luxe**, **Royal Purple**, **Black & Gold**, and **Cyber Neon**, synchronized across devices.
 - **Cross-Device Cloud Persistence**: All budgets, expenses, custom categories, category spending limits, currency, and theme preferences sync across devices via Supabase Postgres.
 - **Strict Per-User Privacy**: Row Level Security (RLS) isolates every row in `profiles`, `categories`, and `transactions` to the authenticated user (`auth.uid()`).
 - **Obsidian, Chrome & Laser Crimson UI**: Animated 3D octahedral background canvas, glassmorphic cards, dark and light theme toggle, and a fixed floating 5-tab bottom navigation bar:
@@ -34,7 +35,8 @@ A futuristic, responsive personal pocket money and expense tracker built with a 
     │       └── index.ts                                      # Username-only signup Edge Function
     └── migrations/
         ├── 20261217171108_create_kaha_gya_paisa_schema.sql   # Tables, indexes, RLS policies, grants
-        └── 20261217171242_add_seed_categories_trigger.sql    # Default category seeding trigger
+        ├── 20261217171242_add_seed_categories_trigger.sql    # Default category seeding trigger
+        └── 20261219171653_add_theme_palette_to_profiles.sql  # Synced 6-theme palette preference
 ```
 
 ---
@@ -48,5 +50,42 @@ A futuristic, responsive personal pocket money and expense tracker built with a 
 
 ---
 
+## Deploying to GitHub & Vercel
 
+This project is a static single-page HTML application at the repository root—**no `package.json`, build step, or `vercel.json` is required.**
+
+### 1. Upload to GitHub
+
+1. Create a new repository on [GitHub](https://github.com/new) (for example, `kaha-gya-paisa`). Do **not** initialize it with a README if uploading existing files.
+2. Upload all files from this folder (`index.html`, `README.md`, `.gitignore`, and the `supabase/` folder)—either via GitHub's **"Add file → Upload files"** UI (drag and drop everything except hidden `.git` if any) or using Git CLI:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Kaha Gya Paisa??"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/kaha-gya-paisa.git
+   git push -u origin main
+   ```
+
+### 2. Deploy on Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign in with your GitHub account.
+2. Click **Add New… → Project** and import your `kaha-gya-paisa` GitHub repository.
+3. Keep the default settings:
+   - **Framework Preset**: `Other`
+   - **Root Directory**: `./`
+   - **Build Command**: *(leave empty / default)*
+   - **Output Directory**: *(leave empty / default)*
+4. Click **Deploy**. Your live HTTPS URL (e.g., `https://kaha-gya-paisa.vercel.app`) will be ready in seconds.
+
+---
+
+## Supabase Backend Maintenance
+
+The live Supabase backend (`cfdqhskqfslhtdcxconq`) is already provisioned and active. If you ever modify the database schema or Edge Function in the future using the Supabase CLI:
+
+```bash
+supabase link --project-ref cfdqhskqfslhtdcxconq
+supabase db push
+supabase functions deploy auth-username --no-verify-jwt
 ```
